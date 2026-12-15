@@ -52,4 +52,7 @@ Known pages:
 
 ## Week policy
 
-Do not answer the open question in `.plans/REZ-101.md` from Git history, from `.docker` service data, or from a local wiki snapshot. The policy source is only the OpenWiki MCP connection, after the participant asks to add it.
+The finance week rule is in `.plans/REZ-101.md`, in the section `Otwarte pytanie (rozstrzygnięte)`. The source of the rule is OpenWiki: page `openwiki/week-policy.md`, section `finance-week`.
+
+- If the rule in the plan and the wiki are different, the wiki is correct. Update the plan.
+- Do not get the week policy from Git history, from `.docker` service data, or from a local wiki snapshot. The only source is the OpenWiki MCP connection.
