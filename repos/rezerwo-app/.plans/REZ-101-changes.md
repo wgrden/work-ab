@@ -13,3 +13,11 @@ Dodaj `weekly_booking_count` do `Room`. LSP pokazuje odwołania do `Room` tylko 
 ## Dodaj `repos/rezerwo-app/api/tests/Rezerwo.Api.Tests/WeeklyRoomCountTests.cs`
 
 Użyj stałego zegara dla Warszawy i Lizbony. Sprawdź obie granice tygodnia (poniedziałek 06:00 czasu lokalnego), zegar w poniedziałek przed 06:00, anulowane rezerwacje, liczniki zerowe i oba filtry sal.
+
+## Zmień `repos/rezerwo-e2e/tests/api-rooms.spec.ts`
+
+Dodaj `weekly_booking_count` do listy oczekiwanych pól sali. Lista jest posortowana, więc nowe pole jest na jej końcu. Bez tej zmiany test w projekcie `api` przestanie przechodzić. Decyzja: `.plans/REZ-101-clarifications.md`.
+
+## Bez zmian
+
+`rezerwo-reports` (raport liczy tydzień od 00:00 i ma osobną definicję w `definicje.md`), `OccupancyWindow.ForOffice`, `BookingExportKey`, nieużywane fixtures w `rezerwo-e2e` oraz CI warsztatu. Szczegóły: `.plans/REZ-101-impact.md`.
