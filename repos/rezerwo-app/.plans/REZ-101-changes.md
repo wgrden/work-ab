@@ -4,7 +4,7 @@
 
 ## Zmień `repos/rezerwo-app/api/src/Rezerwo.Api/Rooms/RoomsController.cs`
 
-Wstrzyknij `TimeProvider` do `RoomsController`. Pobierz strefę czasową biura przez projekcję `RoomRow`. Użyj `FinanceWeek.LocalDay(now, zone)` jako chwili `DateTime` w UTC. Wyznacz od niej granice tygodnia i porównaj je bezpośrednio z `starts_at_utc`. Zaktualizuj istniejący typ odpowiedzi `Room` zwracany przez `List`.
+Wstrzyknij `TimeProvider` do `RoomsController`. Pobierz strefę czasową biura przez projekcję `RoomRow`. Wyznacz granice tygodnia przez `FinanceWeek.Bounds(date, zone)`: od poniedziałku 06:00 czasu lokalnego włącznie do następnego poniedziałku 06:00 wyłącznie. Dla poniedziałku przed 06:00 przekaż datę z poprzedniego tygodnia. `Bounds` zwraca czas lokalny, więc przed porównaniem z `starts_at_utc` przelicz granice przez `TimeZoneInfo.ConvertTimeToUtc`. `FinanceWeek.LocalDay` zwraca `DateOnly`, a nie chwilę w UTC. Zaktualizuj istniejący typ odpowiedzi `Room` zwracany przez `List`.
 
 ## Zmień `repos/rezerwo-app/api/src/Rezerwo.Api/Rooms/RoomModels.cs`
 
